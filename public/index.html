@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WSB美股热点总览</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WSB US Market Hotspots</p>
+          <h1>WSB美股热点总览</h1>
+        </div>
+        <div class="refresh-panel">
+          <label>
+            刷新频率
+            <select id="refreshInterval">
+              <option value="30000">30s</option>
+              <option value="60000">1min</option>
+              <option value="120000">2min</option>
+            </select>
+          </label>
+          <button id="manualRefresh" type="button">立即刷新</button>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-live="polite">
+        <div>
+          <span>行情源</span>
+          <strong id="quoteSource">-</strong>
+        </div>
+        <div>
+          <span>最后刷新</span>
+          <strong id="lastRefresh">-</strong>
+        </div>
+        <div>
+          <span>下次刷新</span>
+          <strong id="nextRefresh">-</strong>
+        </div>
+        <div>
+          <span>状态</span>
+          <strong id="refreshStatus">等待刷新</strong>
+        </div>
+      </section>
+
+      <section id="marketIndices" class="index-strip" aria-label="美股三大指数" aria-live="polite">
+        <div class="index-card loading">三大指数加载中...</div>
+      </section>
+
+      <nav class="tabs" aria-label="数据视图">
+        <button class="tab active" type="button" data-tab="hotspots">热点行情</button>
+        <button class="tab" type="button" data-tab="earnings">财报日历</button>
+      </nav>
+
+      <section id="hotspotsTab" class="tab-panel active">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>
+                  <div class="symbol-filter">
+                    <span>标的</span>
+                    <input id="symbolFilter" type="search" placeholder="搜索代码/名称" autocomplete="off" />
+                  </div>
+                </th>
+                <th>价格</th>
+                <th aria-sort="none">
+                  <button class="sort-button" type="button" data-sort="changePercent">涨跌幅 <span class="sort-mark" aria-hidden="true"></span></button>
+                </th>
+                <th aria-sort="none">
+                  <button class="sort-button" type="button" data-sort="change">涨跌 <span class="sort-mark" aria-hidden="true"></span></button>
+                </th>
+                <th>时段</th>
+                <th>提及</th>
+                <th>赞同</th>
+                <th>24h Rank</th>
+              </tr>
+            </thead>
+            <tbody id="hotspotsBody">
+              <tr>
+                <td colspan="9" class="empty">正在加载热点行情...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="earningsTab" class="tab-panel">
+        <div class="calendar-head">
+          <div>
+            <h2>Techmeme Earnings</h2>
+            <p id="earningsMeta">当日首次解析后缓存。</p>
+          </div>
+          <button id="refreshEarnings" type="button">刷新日历</button>
+        </div>
+        <div id="earningsList" class="earnings-list">
+          <div class="empty">正在加载财报日历...</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
